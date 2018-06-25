@@ -1,4 +1,4 @@
-The goal for this plugin is to automate the most common steps when setting up a SAP (Hybris) Commerce development environment and allows you to call the hybris ant build as a gradle task (in your script, or from the command line).
+The goal for this plugin is to automate the most common steps when setting up a SAP (Hybris) Commerce development environment and allows you to call the platform ant build as a gradle task (in your script, or from the command line).
 
 It also allows you to automate the download of the distribution zip files from the SAP Support Portal.
 
@@ -41,7 +41,7 @@ The plugin defines the following tasks
 
 ### `bootstrapPlatform`
 
-Bootstraps the configured hybris distribution with the configured DB drivers.
+Bootstraps the configured platform version with the configured DB drivers.
 
 This means the following:
 
