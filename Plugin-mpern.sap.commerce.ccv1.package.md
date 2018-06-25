@@ -1,5 +1,5 @@
 The plugin builds hybris cloud services compliant packages and uses a convention-over-configuration directory layout to
-keep the config files as required by the hcs packaging guidelines.
+keep the config files as required by the CCV1 packaging guidelines.
 
 ## Configuration
 
@@ -13,7 +13,7 @@ CCV1 {
     
     //do you have datahub in your infrastructure? (relevant for the package metadata.properties)
     datahub = false
-    //hcs environment names as defined by hcs guidelines.
+    //environment names as defined by CCV1 guidelines.
     environments = ['dev', 'stag', 'prod']
     //Whats your pre-prodiction environment? (relevant for the package metadata.properties)
     preProductionEnvironment = 'stag'
@@ -26,7 +26,7 @@ CCV1 {
     allExtensionsZip = "hybris/temp/hybris/hybrisServer/hybrisServer-AllExtensions.zip"
     
     // where are the configuration files per environment stored?
-    configurationFolder = "hcs-configuration"
+    configurationFolder = "ccv1-configuration"
     // the final package is created here
     distributionFolder = "dist"
     // temp folder used to build the package
@@ -37,7 +37,7 @@ CCV1 {
 The directory layout for the hybris cloud services environment configuration looks like this:
 
 ```
-hcs-configuration/
+ccv1-configuration/
 ├── common
 │   ├── datahub
 │   │   └── customer.properties
@@ -57,28 +57,28 @@ hcs-configuration/
 
 The plugin defines the following tasks
 
-### `bootstrapHCSConfig`
+### `bootstrapCCV1Config`
 
 Creates empty environment config folders, if they don't exist.
 
-It also checks if you use datahub (`hcs.datahub = true`) and provides config folders for the datahub too.
+It also checks if you use datahub (`CCV1.datahub = true`) and provides config folders for the datahub too.
 
-### `buildHCSPackage`
+### `buildCCV1Package`
 
 This is where the magic happens.
 
-This task builds a valid hcs deployment package (following the [Deployment Packaging Guidelines](https://help.hybris.com/scc/sid/2a8454bf66a3440daf66e980fd7d7a62.html))
+This task builds a valid CCV1 deployment package (following the [Deployment Packaging Guidelines](https://help.hybris.com/scc/sid/2a8454bf66a3440daf66e980fd7d7a62.html))
 
 The `metadata.properties` are created based on the information provided in the DSL.
 
-`hcs.platformZip` and `hcs.allExtensionsZip` are included into the package
+`CCV1.platformZip` and `CCV1.allExtensionsZip` are included into the package
 
-If the datahub is required (`hcs.datahub = true`) the plugin includes `hcs.datahubWar` into the package, it also makes sure to use the correct file name according to the packaging guidelines.
+If the datahub is required (`CCV1.datahub = true`) the plugin includes `CCV1.datahubWar` into the package, it also makes sure to use the correct file name according to the packaging guidelines.
 
-The environment specific configuration is built with the files and folders in `hcs-configuration`
-(you may change the location by using `hcs.configurationFolder` in the DSL)
+The environment specific configuration is built with the files and folders in `ccv1-configuration`
+(you may change the location by using `CCV1.configurationFolder` in the DSL)
 
-To prevent duplication of files and configurations across the environments, the final configuration for every environment (as defined in `hcs.environments`) is built as follows:
+To prevent duplication of files and configurations across the environments, the final configuration for every environment (as defined in `CCV1.environments`) is built as follows:
 
 1. Copy files from `common/hybris` folder into target configuration
 1. Create `customer.adm.properties` and `customer.app.properties` by merging the environment-specific configuration with
@@ -90,7 +90,7 @@ The final properties file is merged in this order:
     1. `<environment>/hybris/customer.(adm|app).properties`
 
     If any of these files is not present, it is ignored
-1. If you need datahub in the package (`hcs.datahub = true`), do more or less the same, but use the folders
+1. If you need datahub in the package (`CCV1.datahub = true`), do more or less the same, but use the folders
    `common/datahub` and `<environment>/datahub` and only generate `customer.properties`
 
 
@@ -101,13 +101,13 @@ This means that for some projects the `common` folder is enough, if there is not
 
 The package name is built using following pattern:
 
-`${hcs.customerID}_${hcs.projectID}_v{project.version}.zip`
+`${CCV1.customerID}_${CCV1.projectID}_v{project.version}.zip`
 
-If the `hcs.customerID` is empty (default), the plugin omits the `${hs.customerID}_` prefix.
+If the `CCV1.customerID` is empty (default), the plugin omits the `${CCV1.customerID}_` prefix.
 
 The plugin builds the final package and the required `.md5` checksum file in `dist/`
-(you may change that using the DSL property `hcs.distributionFolder`)
+(you may change that using the DSL property `CCV1.distributionFolder`)
 
 #### `cleanTemp`
 
-Cleans temp folder used to assemble the final package (`hcs.temp` in the DSL, default `temp/`)
+Cleans temp folder used to assemble the final package (`CCV1.temp` in the DSL, default `temp/`)
