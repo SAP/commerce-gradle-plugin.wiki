@@ -96,7 +96,7 @@ The final properties file is merged in this order:
 
 
 *Note:* Since the environments are defined in the DSL, you do not need to keep empty files / folders around, if there is nothing specific for a given environment.
-The package will always generate a configuration folders for every defined environment.
+The package will always generate a configuration folder for every defined environment.
 This means that for some projects the `common` folder is enough, if there is nothing environment-specific to configure.
 
 The package name is built using following pattern:
