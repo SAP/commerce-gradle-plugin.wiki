@@ -6,7 +6,7 @@ keep the config files as required by the hcs packaging guidelines.
 The plugin uses following DSL with these defaults:
 
 ```groovy
-hcs {
+CCV1 {
     //customerID and projectID define the filename of the package
     customerID = ""
     projectID = project.name
