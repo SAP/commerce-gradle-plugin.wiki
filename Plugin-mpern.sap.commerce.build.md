@@ -126,3 +126,4 @@ For example in`build.gradle`:
 ````
 tasks.getByPath("ycustomtarget").mustRunAfter("yall")
 ````
+*While it is possible to import an ant build into gradle to solve the issue above, I decided against it as the hybris build is very complex and slows down gradle too much, IMHO*
