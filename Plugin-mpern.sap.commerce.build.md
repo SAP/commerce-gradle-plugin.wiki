@@ -68,7 +68,7 @@ Launches hybris build to create the standard developer config folder, if no conf
 
 The plugin defines a custom task type you can use in your build script to interact with the normal hybris build
 
-### `com.hybris.yps.build.tasks.HybrisAntTask`
+### `mpern.sap.commerce.build.tasks.HybrisAntTask`
 
 This task type allows you to define a hybris ant target as gradle task.
 
@@ -91,7 +91,7 @@ task unitTests(type: mpern.sap.commerce.build.tasks.HybrisAntTask) {
 }
 ```
 
-### `com.hybris.yps.build.tasks.SupportPortalDownload`
+### `mpern.sap.commerce.build.tasks.SupportPortalDownload`
 
 Downloads hybris commerce files from the SAP Support Portal.
 
