@@ -119,7 +119,7 @@ Pattern: `y<target>`: Run hybris `ant <target>`
 The rule maps the called task name to the ant target and preconfigures a `HybrisAntTask` to execute
 
 **Warning** Gradle does not know the proper order for hybris ant targets! The plugin configures sane defaults for
-`clean`, `customize`, `build`, `all` and `production`, but for everything else you have to configure the proper order
+`clean`, `build`, `all` and `production`, but for everything else you have to configure the proper order
 yourself!
 
 For example in`build.gradle`:
