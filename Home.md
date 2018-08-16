@@ -18,4 +18,6 @@ To get an idea on how to use them, check the example projects:
 
 Both repositories also show how to use the packaging plugin.
 
+## FAQ
 
+Can be found here: [FAQ](FAQ)
