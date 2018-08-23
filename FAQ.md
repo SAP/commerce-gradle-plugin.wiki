@@ -7,7 +7,7 @@ Use either the URL that is linked in the hybris Wiki for a given version, or sea
 1. Switch the category to downloads (1) and search for the version (2) (use the search string `hybris <version>` to get the best result)
   [[/images/portal-search.png]]
 1. Click on the "Maintenance Software Component" in the results (3) \
-   *Make sure to use the "Mainenance Software Component", because only those contain a single download package*
+   *Make sure to use the "Maintenance Software Component", because only those contain a single download package!*
   [[/images/portal-result.png]]
 1. Copy the URL (4). This is the `supportPortalUrl` you have to use for the task.
   [[/images/portal-link.png]]
