@@ -4,7 +4,7 @@
 Use either the URL that is linked in the hybris Wiki for a given version, or search for hybris commerce Downloads in the SAP Support Portal, click on the version you want to use and use this URL.
 
 1. Go to https://launchpad.support.sap.com/ and login
-1. Switch the category to downloads (1) and search for the version (2) (use the search string "hybris <version>" to get the best result)
+1. Switch the category to downloads (1) and search for the version (2) (use the search string `hybris <version>` to get the best result)
   [[/images/portal-search.png]]
 1. Click on the "Maintenance Software Component" in the results (3) \
    *Make sure to use the "Mainenance Software Component", because only those contain a single download package*
