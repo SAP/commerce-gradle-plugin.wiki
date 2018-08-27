@@ -72,7 +72,7 @@ The plugin defines a custom task type you can use in your build script to intera
 
 This task type allows you to define a hybris ant target as gradle task.
 
-Under the hood its a pre-configured `JavaExec` task
+Under the hood it's a pre-configured `JavaExec` task
 
 #### Example:
 
@@ -81,9 +81,9 @@ task unitTests(type: mpern.sap.commerce.build.tasks.HybrisAntTask) {
     //provide ant target name as argument
     args("unittests")
     
-    //everything you define with -D... when calling ant you can define as systemProperty 
-    systemProperty("testclasses.extensions", "training")
-    systemProperty("testclasses.suppress.junit.tenant", "true")
+    //everything you define with -D... when calling ant you can define via antProperty
+    antProperty("testclasses.extensions", "training")
+    antProperty("testclasses.suppress.junit.tenant", "true")
     
     //we can also call other ant targets by prefexing the target name with `y`
     //because the plugin defines a task rule (see below)
