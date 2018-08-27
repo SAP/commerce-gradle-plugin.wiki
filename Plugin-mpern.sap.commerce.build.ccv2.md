@@ -1,4 +1,4 @@
-This plugins parses the [`manifest.json`][manifest] file and provides it to the gradle build script.
+This plugins parses Commerce Cloud v2 [`manifest.json`][manifest] file and provides it to the gradle build script.
 
 If you also use the `mpern.sap.commerce.build` plugin, it adds various tasks to
 your build which are configured based on `manifest.json`
