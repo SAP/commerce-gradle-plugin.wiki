@@ -31,6 +31,9 @@ CCV1 {
     distributionFolder = "dist"
     // temp folder used to build the package
     tempFolder = "temp"
+
+    //Include solr customization folders into the final package?
+    solr = false
 }
 ```
 
