@@ -44,16 +44,20 @@ ccv1-configuration/
 ├── common
 │   ├── datahub
 │   │   └── customer.properties
-│   └── hybris
-│       ├── customer.app.properties
-│       ├── customer.properties
-│       └── localextensions.xml
+│   ├── hybris
+│   │   ├── customer.app.properties
+│   │   ├── customer.properties
+│   │   └── localextensions.xml
+│   └── solr
+│       └── ...
 ├── <environment>
 │   ├── datahub
 │   │   └── customer.properties
-│   └── hybris
-│       ├── customer.app.properties
-│       └── customer.properties
+│   ├── hybris
+│   │   ├── customer.app.properties
+│   │   └── customer.properties
+│   └── solr
+│       └── ...
 ```
 
 ## Tasks
@@ -76,17 +80,19 @@ The `metadata.properties` are created based on the information provided in the D
 
 `CCV1.platformZip` and `CCV1.allExtensionsZip` are included into the package
 
-If the datahub is required (`CCV1.datahub = true`) the plugin includes `CCV1.datahubWar` into the package, it also makes sure to use the correct file name according to the packaging guidelines.
+If the datahub is required (`CCV1.datahub = true`) the plugin includes `CCV1.datahubWar` 
+into the package, it also makes sure to use the correct file name according to the packaging guidelines.
 
 The environment specific configuration is built with the files and folders in `ccv1-configuration`
 (you may change the location by using `CCV1.configurationFolder` in the DSL)
 
-To prevent duplication of files and configurations across the environments, the final configuration for every environment (as defined in `CCV1.environments`) is built as follows:
+To prevent duplication of files and configurations across the environments, the 
+final configuration for every environment (as defined in `CCV1.environments`) is built as follows:
 
 1. Copy files from `common/hybris` folder into target configuration
 1. Create `customer.adm.properties` and `customer.app.properties` by merging the environment-specific configuration with
-the configuration provided in the `common/hybris` folder. \
-The final properties file is merged in this order:
+   the configuration provided in the `common/hybris` folder. \
+   The final properties file is merged in this order:
     1. `common/hybris/customer.properties`
     1. `common/hybris/customer.(adm|app).properties`
     1. `<environment>/hybris/customer.properties`
@@ -95,11 +101,13 @@ The final properties file is merged in this order:
     If any of these files is not present, it is ignored
 1. If you need datahub in the package (`CCV1.datahub = true`), do more or less the same, but use the folders
    `common/datahub` and `<environment>/datahub` and only generate `customer.properties`
+1. If you need experimental solr customization (The folders marked as "future implementation" on 
+   [this diagram][structure], `CCV1.solr = true`), the `common/solr` and `<environmet>/solr` folders are merged into the
+   final package
 
 
-
-*Note:* Since the environments are defined in the DSL, you do not need to keep empty files / folders around, if there is nothing specific for a given environment.
-The package will always generate a configuration folder for every defined environment.
+**Hint:** Since the environments are defined in the DSL, you do not need to keep empty files / folders around, if there is
+nothing specific for a given environment. The plugin will always generate a configuration folder for every *defined* environment.
 This means that for some projects the `common` folder is enough, if there is nothing environment-specific to configure.
 
 The package name is built using following pattern:
@@ -114,3 +122,5 @@ The plugin builds the final package and the required `.md5` checksum file in `di
 #### `cleanTemp`
 
 Cleans temp folder used to assemble the final package (`CCV1.temp` in the DSL, default `temp/`)
+
+[structure]: https://help.hybris.com/scc/sid/691db27e7fee481aa62c563f1b7f721e.html#loio4265d89cf68c4491af68c5d21fc5066f__fig_qbc_qwx_p1b
