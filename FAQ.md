@@ -16,5 +16,6 @@ Search for "hybris commerce" Downloads in the SAP Support Portal, click on the v
 
 Those can be found in the "Related Info" (1) -> "Content Info" (2), Field "Checksum" (3)
 
-![hash](/images/hash-related.png)
-![content](/images/hash-checksum.png)
+[[/images/hash-related.png]]
+
+[[/images/hash-checksum.png]]
