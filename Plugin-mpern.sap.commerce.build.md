@@ -95,13 +95,14 @@ task unitTests(type: mpern.sap.commerce.build.tasks.HybrisAntTask) {
 
 Downloads hybris commerce files from the SAP Support Portal.
 
-| Parameter  | Description |
+| Parameter     | Description |
 | ------------- | ------------- |
-| supportPortalUrl | URL of the file in the Support Portal (The same URL that opens when you click on the link on the Hybris Commerce Release Page) |
-| username         | S/I/D-User |
-| password         | Password  |
-| targetFile       | Where the file is downloaded to |
-| md5Hash          | Expected MD5-hash of the file (used to perform up-to-date checks). You can find the hash in the Support Portal via Related Info -> Content Info |
+| `supportPortalUrl` | URL of the file in the Support Portal (The same URL that opens when you click on the link on the Hybris Commerce Release Page) |
+| `username`         | S/I/D-User |
+| `password`         | Password  |
+| `targetFile`       | Where the file is downloaded to |
+| `md5Hash`          | Expected MD5-hash of the file (used to perform up-to-date checks). You can find the hash in the Support Portal via Related Info -> Content Info |
+| `sha256Sum`        | Expected SHA-256 hash of the file. You need to specify either the `md5Hash` or the `sha256Sum` |
 
 The plugin also makes sure that all `SupportPortalDownload` tasks are executed before `bootstrapPlatform`, to avoid
 dependency resolution issues when bootstrapping the platform after a fresh clone.
