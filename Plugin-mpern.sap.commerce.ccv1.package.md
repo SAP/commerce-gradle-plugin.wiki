@@ -19,18 +19,19 @@ CCV1 {
     preProductionEnvironment = 'stag'
     
     //datahub.war file to use in the package.
-    datahubWar = <NO DEFAULT>
+    // by default, datahub is *not* included
+    datahubWar = null
     
     //the project binaries to use. these are the default folders for ant production
-    platformZip = "hybris/temp/hybris/hybrisServer/hybrisServer-Platform.zip"
-    allExtensionsZip = "hybris/temp/hybris/hybrisServer/hybrisServer-AllExtensions.zip"
+    platformZip = file("hybris/temp/hybris/hybrisServer/hybrisServer-Platform.zip")
+    allExtensionsZip = file("hybris/temp/hybris/hybrisServer/hybrisServer-AllExtensions.zip")
     
     // where are the configuration files per environment stored?
-    configurationFolder = "ccv1-configuration"
+    configurationFolder = file("ccv1-configuration")
     // the final package is created here
-    distributionFolder = "dist"
+    distributionFolder = file("dist")
     // temp folder used to build the package
-    tempFolder = "temp"
+    tempFolder = file("temp")
 
     //Include solr customization folders into the final package?
     solr = false
