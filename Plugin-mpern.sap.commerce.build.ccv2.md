@@ -55,7 +55,7 @@ Runs `ant addonistall` for all addons defined in `storefrontAddons` of the manif
 
 Runs `ant alltests` preconfigured with the values of the [`tests`][tests] object of the manifest
 
-[tests]:https://help.hybris.com/scc/pcd/1687600ff19c498d93a72e1431b7d858.html#loio1687600ff19c498d93a72e1431b7d858__section_nsl_wfs_32b
+[tests]: https://help.sap.com/viewer/1be46286b36a4aa48205be5a96240672/v2005/en-US/5ae6471137c44947a4f3051c753229d7.html
 
 ### `cloudWebTests`
 
@@ -63,4 +63,4 @@ Runs `ant alltests` preconfigured with the values of the [`tests`][tests] object
 
 Runs `ant webtests` preconfigured with the values of the [`webTests`][webtests] object of the manifest
 
-[webtests]:https://help.hybris.com/scc/pcd/1687600ff19c498d93a72e1431b7d858.html#loio1687600ff19c498d93a72e1431b7d858__section_xbb_tgs_32b
+[webtests]: https://help.sap.com/viewer/1be46286b36a4aa48205be5a96240672/v2005/en-US/e978c15cad464c9eabb67bd868154377.html
